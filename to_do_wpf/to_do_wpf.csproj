@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="загружено %281%29.jpg" />
+    <None Remove="загружено %282%29.jpg" />
+    <None Remove="загружено %283%29.jpg" />
+    <None Remove="загружено.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="загружено (1).jpg" />
+    <Resource Include="загружено (2).jpg" />
+    <Resource Include="загружено (3).jpg" />
+    <Resource Include="загружено.png" />
+  </ItemGroup>
+
+</Project>
