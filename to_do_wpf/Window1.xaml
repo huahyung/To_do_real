@@ -5,11 +5,14 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:to_do_wpf"
         mc:Ignorable="d"
-        Title="Авторизация" Height="320"Height="340" Width="465">
+        Title="Авторизация" Height="340" Width="465">
     <Window.Background>
         <ImageBrush ImageSource="/загружено (3).jpg"/>
     </Window.Background>
     <Grid>
+        <TextBox HorizontalAlignment="Center" Margin="0,106,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="109" Foreground="#FF270202" SelectionBrush="#FF0C3151" SelectionTextBrush="#FF290D0D" Background="#FF6788A2" BorderBrush="{x:Null}" FontFamily="Segoe Script" FontSize="14"/>
+        <PasswordBox HorizontalAlignment="Center" Margin="0,144,0,0" VerticalAlignment="Top" Width="109" Background="#FF6788A2" BorderBrush="{x:Null}" Foreground="#FF270202" SelectionTextBrush="#FF290D0D" SelectionBrush="#FF0C3151" FontFamily="Segoe Script" FontSize="14"/>
+        <Button Content="Enter" HorizontalAlignment="Center" Height="24" Margin="0,186,0,0" VerticalAlignment="Top" Width="109" Background="#FF3F7D8B" Foreground="#FF5F0808" BorderBrush="{x:Null}" FontFamily="Segoe Script" FontSize="14"/>
 
     </Grid>
 </Window>
