@@ -16,10 +16,20 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="MySql.Data" Version="26.10.0" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Resource Include="загружено (1).jpg" />
     <Resource Include="загружено (2).jpg" />
     <Resource Include="загружено (3).jpg" />
     <Resource Include="загружено.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Todoitems.cs">
+      <SubType>Code</SubType>
+    </Compile>
   </ItemGroup>
 
 </Project>

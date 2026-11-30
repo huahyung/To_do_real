@@ -8,7 +8,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-
+using System.Net;
+using MySql.Data.MySqlClient;
+using System.Data;
 namespace to_do_wpf
 {
     /// <summary>
@@ -19,6 +21,36 @@ namespace to_do_wpf
         public MainWindow()
         {
             InitializeComponent();
+            HttpListener server = new HttpListener();
+            server.Prefixes.Add("http://127.0.0.1:8888/connection/");
+
+        }
+        static string serverName = "localhost";
+        static string userName = "root";
+        static string dbname = "todo";
+        static string port = "3306";
+        static string password = "vika_17092007";
+        public string ConnectionString = $"Server={serverName};Port={port};Database={dbname};User ID={userName};Password={password};AllowPublicKeyRetrieval=True;";
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            string password1 = pass.Password;
+            string login1 = log.Text;
+            string commandText = $"Select idUsers, Nickname, password from users where Nickname = '{login1}' and password = '{password1}'";
+            MySqlConnection conn = new MySqlConnection(ConnectionString);
+            conn.Open();
+            MySqlDataAdapter mySqlDataAdapter = new MySqlDataAdapter(commandText,conn);
+            DataTable dataTable = new DataTable();
+            mySqlDataAdapter.Fill(dataTable);
+            if (dataTable.Rows.Count > 0)
+            {
+
+                Window1 window1 = new Window1();
+                window1.Show();
+                this.Hide();
+
+            }
+
         }
     }
 }
