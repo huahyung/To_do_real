@@ -11,7 +11,17 @@ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         <ImageBrush ImageSource="/загружено (1).jpg"/>
     </Window.Background>
     <Grid Margin="0,0,0,2">
-        <DataGrid x:Name="dt" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="42,98,104,104" Background="{x:Null}" SelectionChanged="DataGrid_SelectionChanged" AutoGenerateColumns="False">
+        <DataGrid x:Name="dt" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="42,98,104,104" Background="{x:Null}" SelectionChanged="DataGrid_SelectionChanged" AutoGenerateColumns="False" RowBackground="#00000000">
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="Transparent"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+            <DataGrid.RowHeaderStyle>
+                <Style TargetType="DataGridRowHeader">
+                    <Setter Property="Background" Value="Transparent"/>
+                </Style>
+            </DataGrid.RowHeaderStyle>
             <DataGrid.Columns>
 
                 <DataGridTextColumn x:Name="idsh" Header="№"
@@ -19,6 +29,7 @@ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 
                 <DataGridTextColumn Header="Задача"
                             Binding="{Binding Title}" />
+                
                 <DataGridTemplateColumn Header="Выполнено">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

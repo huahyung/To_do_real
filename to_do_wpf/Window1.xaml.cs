@@ -133,6 +133,7 @@ namespace to_do_wpf
                 int num = cmd.ExecuteNonQuery();
                 MessageBox.Show($"Удалено {num} ");
                 connection.Close();
+                UpdateGrid();
             }
         }
 
