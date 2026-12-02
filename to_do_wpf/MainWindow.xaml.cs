@@ -11,6 +11,7 @@ using System.Windows.Shapes;
 using System.Net;
 using MySql.Data.MySqlClient;
 using System.Data;
+using System.Diagnostics.Eventing.Reader;
 namespace to_do_wpf
 {
     /// <summary>
@@ -36,20 +37,33 @@ namespace to_do_wpf
         {
             string password1 = pass.Password;
             string login1 = log.Text;
-            string commandText = $"Select idUsers, Nickname, password from users where Nickname = '{login1}' and password = '{password1}'";
+            string commandText = $"Select idUsers, Nickname, password, isadmin,isblocked from users where Nickname = '{login1}' and password = '{password1}'";
             MySqlConnection conn = new MySqlConnection(ConnectionString);
             conn.Open();
-            MySqlDataAdapter mySqlDataAdapter = new MySqlDataAdapter(commandText,conn);
+            MySqlDataAdapter mySqlDataAdapter = new MySqlDataAdapter(commandText, conn);
             DataTable dataTable = new DataTable();
             mySqlDataAdapter.Fill(dataTable);
             if (dataTable.Rows.Count > 0)
             {
-
-                Window1 window1 = new Window1();
-                window1.Show();
-                this.Hide();
-
+                sbyte admin = (SByte)dataTable.Rows[0]["isadmin"];
+                switch (admin)
+                {
+                    case 1:
+                        Window3 window3 = new Window3();
+                        window3.Show();
+                        this.Hide();
+                        break;
+                    case 0:
+                        Window1 window1 = new Window1();
+                        window1.Show();
+                        this.Hide();
+                        break;
+                }
+                
             }
+        
+
+            
 
         }
     }
